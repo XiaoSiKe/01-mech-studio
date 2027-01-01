@@ -35,18 +35,18 @@ class BlenderPack(unittest.TestCase):
         for slug in topics():
             self.assertTrue((SKILL / guide(slug)).is_file())
 
-    def test_doubao_same_sources(self):
+    def test_single_skill_release(self):
         if not (ROOT / ".git").exists():
             self.skipTest("Source archive has no git index")
-        dest = self.base / "doubao.zip"
+        dest = self.base / "swarm-cursor.zip"
         with redirect_stdout(io.StringIO()):
-            archive(dest, "", source_files())
+            archive(dest, SKILL.name, source_files())
         result = verify_zip(dest)
         self.assertEqual(result["version"], runtime.VERSION)
         self.assertEqual((result["guides"], result["references"]), (95, 176))
         with zipfile.ZipFile(dest) as z:
-            self.assertNotIn("brand.local", z.namelist())
-            self.assertEqual(z.read("SKILL.md"), (SKILL / "SKILL.md").read_bytes())
+            self.assertNotIn("swarm-cursor/brand.local", z.namelist())
+            self.assertEqual(z.read("swarm-cursor/SKILL.md"), (SKILL / "SKILL.md").read_bytes())
 
     def test_mcp_handshake(self):
         def request(method, params):

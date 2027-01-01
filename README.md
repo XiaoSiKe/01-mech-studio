@@ -1,15 +1,15 @@
 <h1 align="center">⚙️ 零一机械工坊</h1>
 
-<p align="center">选一个技能，把建模要求和参考图一起发给豆包或 Codex。从 Blender 模型到群光标装配、机械推演和答辩汇报。</p>
+<p align="center">一套技能，完成 Blender 建模、群光标装配、机械原理推演和答辩汇报。</p>
 
-<p align="center"><strong><a href="https://xiaosike.github.io/01-mech-studio/">打开三维展台</a></strong>　·　<a href="https://github.com/XiaoSiKe/01-mech-studio/releases/latest/download/01-mech-doubao.zip">下载豆包版</a>　·　<a href="https://github.com/XiaoSiKe/01-mech-studio/releases/latest/download/swarm-cursor.zip">下载 Codex 版</a>　·　<a href="#安装">安装</a>　·　<a href="#开始使用">开始使用</a>　·　<a href="#工程交付">工程交付</a></p>
+<p align="center"><strong><a href="https://xiaosike.github.io/01-mech-studio/">打开三维展台</a></strong>　·　<a href="https://github.com/XiaoSiKe/01-mech-studio/releases/latest/download/swarm-cursor.zip">下载总技能包</a>　·　<a href="#安装">安装</a>　·　<a href="#开始使用">开始使用</a>　·　<a href="#工程交付">工程交付</a></p>
 
 <p align="center"><a href="https://xiaosike.github.io/01-mech-studio/#reducer"><img src="gallery/assembly.webp" width="960" alt="48 支彩色光标分工描出轴、箱体和齿轮，三组轴系装入减速器，箱盖合拢后扫光进入整机展示。"></a></p>
 
 <p align="center"><sub>01 MECH STUDIO　 /　双级斜齿减速器　·　群光标装配节选　·　点击进入可旋转的三维模型</sub></p>
 
 > [!IMPORTANT]
-> **只需选择一次「零一机械工坊」。** 已内置 95 个 Blender 专项和 176 份参考资料。要让豆包操作自己的 Blender，请使用有权访问本机的任务环境，或先接入可用的 Blender 连接器。导入技能不会自动安装软件、授予电脑权限或接管已打开的工程。[查看连接办法](swarm-cursor/references/blender-bridge.md)
+> **只需选择一次「零一机械工坊」。** 已内置 95 个 Blender 专项和 176 份参考资料。建模时可直接运行本机 Blender，或使用已连接的 MCP 工具。需要编辑当前窗口时，先确认工具能读到该场景。[查看连接办法](swarm-cursor/references/blender-bridge.md)
 >
 > [在线展台](https://xiaosike.github.io/01-mech-studio/)可以直接打开。课堂没有网络时，解压[离线展台](https://github.com/XiaoSiKe/01-mech-studio/releases/latest/download/01-mech-studio-offline.zip)，双击 <code>index.html</code>。两种方式都需要浏览器支持 WebGL 2。
 >
@@ -17,7 +17,7 @@
 
 ## 用一句话试试 Blender
 
-在豆包中选择「零一机械工坊」，或在 Codex 中输入 `$swarm-cursor`，再附上这段要求。
+选择「零一机械工坊」并附上建模要求。在 Codex 中也可输入 `$swarm-cursor` 调用。
 
 ```text
 请连接本机 Blender，新建一个六孔凸缘联轴器。法兰外径 160 mm，
@@ -54,17 +54,7 @@
 
 ## 安装
 
-### 豆包
-
-1. 下载 [01-mech-doubao.zip](https://github.com/XiaoSiKe/01-mech-studio/releases/latest/download/01-mech-doubao.zip)。使用支持导入自定义技能的客户端，直接导入原 ZIP。技能入口位于压缩包根目录。
-2. 选择「零一机械工坊」并附上建模要求。允许本地命令执行时，技能会先探测 Blender。若客户端仅提供连接器，请先按[连接说明](swarm-cursor/references/blender-bridge.md)配置它所支持的工具。只支持远程 URL 的入口不能直接填写本地 stdio 配置。
-3. 首次使用可先发送「连接 Blender，返回真实版本、场景名和连接模式，不要更改原工程」。本包后台模式会新开独立进程。编辑已打开的窗口需要能读取该场景的 BlenderMCP 连接。
-
-包体按[豆包独立技能规范](https://open.doubao.com/document/doubao-developer-guide/skill-development-specification)组装。已验证文件结构、标准 MCP 客户端与 Blender 5.2 的实际建模流程。豆包客户端导入、账号权限和工具可见性需在目标环境核对。
-
-### Codex
-
-下载 [swarm-cursor.zip](https://github.com/XiaoSiKe/01-mech-studio/releases/latest/download/swarm-cursor.zip)，把解压得到的整个 `swarm-cursor` 文件夹放进 Codex 的技能目录，保留子目录结构。新会话里输入 `$swarm-cursor`。两个版本包含同一套技能和脚本，只需按使用的客户端选择一份。
+下载 [swarm-cursor.zip](https://github.com/XiaoSiKe/01-mech-studio/releases/latest/download/swarm-cursor.zip)，将解压得到的 `swarm-cursor` 文件夹放进支持 Agent Skills 的客户端技能目录。全部专项共用一个入口。以下为 Codex 的安装位置，新会话中输入 `$swarm-cursor` 即可调用。
 
 | 系统 | 默认安装后的入口 |
 | --- | --- |

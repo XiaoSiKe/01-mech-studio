@@ -35,7 +35,12 @@ def verify_zip(path):
             len(entries) <= 1024 and size <= 16000000 and all(e.file_size <= 2000000 for e in entries),
             "Package limits",
         )
-        names = z.namelist()
+        root = "swarm-cursor/"
+        need(all(f.startswith(root) for f in z.namelist()), "All files must be inside swarm-cursor/")
+        names = [f[len(root):] for f in z.namelist()]
+
+        def read(relative):
+            return z.read(root + relative)
         need(
             len(names) == len(set(unicodedata.normalize("NFC", f).casefold() for f in names)),
             "Ambiguous path",
@@ -52,11 +57,12 @@ def verify_zip(path):
             need(((item.external_attr >> 16) & 0o170000) != 0o120000, "Link not allowed")
         need(
             [f for f in names if PurePosixPath(f).name.casefold() == "skill.md"] == ["SKILL.md"],
-            "Expected exactly one SKILL.md at ZIP root",
+            "Expected exactly one swarm-cursor/SKILL.md",
         )
         need(z.testzip() is None, "ZIP CRC failed")
-        data = metadata(z.read("SKILL.md").decode())
+        data = metadata(read("SKILL.md").decode())
         name = data["name"]
+        need(name + "/" == root, "Directory and skill id differ")
         need(1 <= len(name) <= 64 and re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", name), "Invalid id")
         for f, limit in [
             ("description", 300),
@@ -67,7 +73,7 @@ def verify_zip(path):
             need(isinstance(data[f], str) and 0 < len(data[f].strip()) <= limit, "Invalid " + f)
         icon = data["metadata.icon"]
         need(icon.startswith("./") and icon[2:] in names, "Missing icon")
-        png = z.read(icon[2:])
+        png = read(icon[2:])
         need(
             len(png) <= 500000
             and png.startswith(b"\x89PNG\r\n\x1a\n")
@@ -75,8 +81,8 @@ def verify_zip(path):
             "Invalid icon",
         )
         prefix = "references/blender/"
-        manifest = json.loads(z.read(prefix + "manifest.json"))
-        need("MIT License" in z.read(prefix + "LICENSE").decode(), "Missing upstream copyright notice")
+        manifest = json.loads(read(prefix + "manifest.json"))
+        need("MIT License" in read(prefix + "LICENSE").decode(), "Missing upstream copyright notice")
         need(
             sum(k.endswith("/guide.md") for k in manifest["documents"]) == manifest["guides"] == 95,
             "Playbook count",
@@ -87,13 +93,13 @@ def verify_zip(path):
         )
         for rel, digest in manifest["documents"].items():
             need(
-                hashlib.sha256(z.read(prefix + rel)).hexdigest() == digest,
+                hashlib.sha256(read(prefix + rel)).hexdigest() == digest,
                 "Bundled content differs: " + rel,
             )
         for f in names:
             if not f.endswith(".md"):
                 continue
-            for target in re.findall(r"\]\(([^)]+)\)", z.read(f).decode()):
+            for target in re.findall(r"\]\(([^)]+)\)", read(f).decode()):
                 if target.startswith(("https://", "http://", "#", "mailto:")):
                     continue
                 link = posixpath.normpath(

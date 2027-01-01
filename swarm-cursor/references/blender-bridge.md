@@ -1,6 +1,6 @@
 # 从建模要求到 Blender 文件
 
-在支持本机任务的客户端选「零一机械工坊」，把自然语言要求、图纸或参考图和技能放在同一条消息中。首次接入时确认客户端可以访问本机 Blender。一个安装包仅含一个技能入口；专项按需读取。豆包用发行页中的 **01-mech-doubao.zip**，其中 SKILL.md 位于压缩包根目录。Codex 用 **swarm-cursor.zip**，内含完整的 swarm-cursor 目录。两包的技能和资料相同，不必同时安装。
+安装 **swarm-cursor.zip** 后，选择「零一机械工坊」并提交建模要求、图纸或参考图。统一入口会按需读取专项资料。首次使用时先确认本机 Blender 的执行路径。
 
 ## 先选执行路径
 
@@ -57,4 +57,4 @@ Windows PowerShell 可使用 `py -3 scripts/blender.py config --workspace "$HOME
 | mech_blender_inspect | 传本会话生成的 job，重开产物并附上物件及标记帧信息。 |
 | mech_blender_preview | 传 job 和 view（assembly 或 exploded），取得实渲图片。 |
 
-连接器没有网络监听或通用代码执行接口。一次会话只检查本次任务号对应的输出。重启后要检查旧文件，可在获准的本地环境用 inspect 和指定文件路径。官方独立技能结构见[豆包技能开发规范](https://open.doubao.com/document/doubao-developer-guide/skill-development-specification)，上游使用 MCP 时还可查[原项目接入说明](https://github.com/arjun988/blender-skills/blob/7867ac6d76b274f6b7fce65d53d996e4aed3ef2c/docs/BLENDER_MCP_SETUP.md)。
+连接器没有网络监听或通用代码执行接口。一次会话只检查本次任务号对应的输出。重启后要检查旧文件，可在获准的本地环境用 inspect 和指定文件路径。上游 MCP 配置可查[原项目接入说明](https://github.com/arjun988/blender-skills/blob/7867ac6d76b274f6b7fce65d53d996e4aed3ef2c/docs/BLENDER_MCP_SETUP.md)。

@@ -87,9 +87,7 @@ dialog{height:82dvh}
 dialog{height:min(83dvh,calc(54vw + 244px));width:98vw}dialog.parts{height:94dvh}dialog .bar{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 
-.group a.doubao{color:#14262b;background:#dceaf3;border-color:#dceaf3}
-.group a.doubao:hover{background:var(--orange);color:#111;border-color:var(--orange)}
-.group{gap:12px}.group .download{padding:8px 12px}
+.group{gap:12px}.group .download{padding:8px 12px;background:#dceaf3;border-color:#dceaf3;color:#14262b}.group .download:hover{background:var(--orange);color:#111;border-color:var(--orange)}
 #blend{padding:24px 0;border-top:1px solid var(--line)}
 #blendRow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 #blendRow img{display:block;width:100%;border-radius:8px}
@@ -108,8 +106,7 @@ dialog{height:min(83dvh,calc(54vw + 244px));width:98vw}dialog.parts{height:94dvh
 <nav aria-label="选择机械"><button data-key="reducer">双级减速器</button><button data-key="tiller">旋耕机</button><button data-key="slide">双导杆滑台</button><button data-key="coupling">联轴器</button></nav>
 <div class="group">
 <a class="github" aria-label="GitHub 仓库" href="https://github.com/XiaoSiKe/01-mech-studio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.79-.25.79-.56v-2.16c-3.21.7-3.89-1.36-3.89-1.36-.53-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.78 2.73 1.27 3.39.97.11-.76.41-1.27.74-1.57-2.57-.3-5.28-1.29-5.28-5.73 0-1.26.45-2.3 1.19-3.11-.12-.29-.51-1.47.11-3.07 0 0 .97-.31 3.19 1.19a11.05 11.05 0 0 1 5.8 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.07a4.48 4.48 0 0 1 1.19 3.11c0 4.46-2.71 5.43-5.29 5.72.42.36.79 1.07.79 2.15v3.19c0 .31.22.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span></a>
-<a class="download" href="https://github.com/XiaoSiKe/01-mech-studio/releases/latest/download/swarm-cursor.zip"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Codex 版</a>
-<a class="download doubao" href="https://github.com/XiaoSiKe/01-mech-studio/releases/latest/download/01-mech-doubao.zip">豆包版</a>
+<a class="download" href="https://github.com/XiaoSiKe/01-mech-studio/releases/latest/download/swarm-cursor.zip"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载总技能包</a>
 </div></div>
 </header>
 <main class="wrap">
@@ -132,7 +129,7 @@ dialog{height:min(83dvh,calc(54vw + 244px));width:98vw}dialog.parts{height:94dvh
 <section id="blend" hidden><div class="bar"><h2>Blender 实渲</h2><a href="https://github.com/XiaoSiKe/01-mech-studio/releases/latest/download/FC01-blender.zip" class="bare">下载 .blend、GLB 和回读记录 ↗</a></div>
 <div id="blendRow"><img src="media/blender-fc01.webp" loading="lazy" alt="同一版蓝绿色凸缘联轴器的 Blender 总装图"><img src="media/blender-exploded.webp" loading="lazy" alt="凸缘联轴器的 Blender 分解图"></div></section>
 <section class="section bottom">
-<article><h2>用自己的课题开始</h2><p>选择「零一机械工坊」，把建模要求和参考图一起发给豆包或 Codex。直接调用本机 Blender 需要已授权的本地工具或连接器。</p>
+<article><h2>用自己的课题开始</h2><p>选择「零一机械工坊」，提交建模要求和参考图。直接调用本机 Blender 需要已授权的本地工具或连接器。</p>
 <blockquote id="prompt"></blockquote>
 <button id="copy">复制调用示例</button><a class="bare" href="https://github.com/XiaoSiKe/01-mech-studio#安装">查看安装说明 ↗</a></article>
 <article id="files"><h2>交互与工程资料</h2><div id="resources"></div></article>

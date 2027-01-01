@@ -1,11 +1,11 @@
 ---
 name: swarm-cursor
-description: 零一机械工坊。用于豆包或 Codex 的 Blender 建模、参考图匹配、材质、动画、灯光、渲染和导出，以及 SW 群光标装配、机械原理推演、工程校核与毕业答辩。用户说连接 BL、用 Blender 做模型、swarm_cursor 或机械毕设全套时使用。按建模要求选取专项，优先调用可用工具完成真实交付。
+description: 零一机械工坊。用于 Blender 建模、参考图匹配、材质、动画、灯光、渲染和导出，以及 SW 群光标装配、机械原理推演、工程校核与毕业答辩。用户说连接 BL、用 Blender 做模型、swarm_cursor 或机械毕设全套时使用。按建模要求选取专项，优先调用可用工具完成真实交付。
 metadata:
   display_name: "零一机械工坊"
   display_description: "选择这一个技能，附建模要求或参考图。按需调用 Blender 制作模型、分解动画和渲染图，也能生成结构校核与答辩材料。"
   icon: "./assets/icon.png"
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # 零一机械工坊

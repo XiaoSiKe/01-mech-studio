@@ -152,9 +152,7 @@ def main():
     dest.mkdir(parents=True, exist_ok=False)
     sources = source_files()
     archive(dest / "swarm-cursor.zip", "swarm-cursor", sources)
-    doubao = dest / "01-mech-doubao.zip"
-    archive(doubao, "", sources)
-    print("Doubao", verify_zip(doubao))
+    print("Skill", verify_zip(dest / "swarm-cursor.zip"))
     if args.fc01:
         archive(dest / "FC01-blender.zip", "FC01", blender_files(args.fc01))
     with TemporaryDirectory() as td:
