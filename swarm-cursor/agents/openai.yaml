@@ -1,0 +1,4 @@
+interface:
+  display_name: "零一机械工坊"
+  short_description: "从题目建模到群光标装配、原理推演、校核、Blender 和毕设答辩"
+  default_prompt: "用 $swarm-cursor 完成这套机械的结构设计，先出可交互模型，再做群光标装配和原理推演，最后交付同版校核、图纸和答辩材料。"

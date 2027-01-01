@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>零一机械工坊 · 01 Mech Studio</title>
+<meta name="description" content="拖动减速器看斜齿啮合，给旋耕机罩板改位置，检查双导杆滑台的极限行程。用一个 Codex Skill 完成建模、推演与汇报。">
+<meta name="theme-color" content="#060d14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff7038' d='M8 4h13l-6 24H2zm16 0h6l-6 24h-6z'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--base:#060d14;--orange:#ff763d;--white:#f4f6f9;--muted:#9caebb;--line:#23303b;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}html{background:var(--base);color:var(--white);scroll-behavior:smooth}body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;border:0;background:transparent;cursor:pointer;padding:0}svg{width:18px;height:18px;vertical-align:middle}
+[hidden]{display:none!important}button:focus-visible,a:focus-visible{outline:2px solid #fca377;outline-offset:4px}
+.wrap{width:min(1440px,90%);margin:0 auto}
+header{border-bottom:1px solid var(--line)}
+header .wrap,.bar,.group,.brand,nav,.btn,.acts,.asset{display:flex;align-items:center}
+header .wrap,.bar,.asset{justify-content:space-between}header .wrap{min-height:82px;gap:20px}
+.brand{gap:13px;white-space:nowrap}.brand svg{width:46px;height:42px}
+.brand b{font-size:19px;letter-spacing:.02em;display:block;line-height:1.35}.brand small{font:10px var(--mono);color:#9eafbd;letter-spacing:.15em}
+nav{gap:30px;align-self:stretch}nav button{color:#acb9c4;font-weight:500;position:relative;font-size:15px;white-space:nowrap}
+nav button:hover,nav button[aria-current=true]{color:white}
+nav button[aria-current=true]:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:3px;background:var(--orange)}
+.group{gap:22px}.group a{display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+.group a:hover,.asset:hover,.bare:hover{color:#ff9565}
+.group .download{border-radius:6px;border:1px solid #53616e;font-size:14px;padding:8px 15px}
+.hero{display:grid;grid-template-columns:36% 64%;align-items:center;padding:25px 0 24px;min-height:min(620px,63vh)}
+.copy{position:relative;z-index:1;pointer-events:none;padding:17px 0 32px}.copy>*{pointer-events:auto}
+.eyebrow{font:12px var(--mono);letter-spacing:.09em;color:var(--orange);display:flex;align-items:center;gap:14px;font-weight:600}
+.eyebrow:before{content:"";width:32px;height:2px;background:currentColor}
+h1{font-size:clamp(48px,5.25vw,81px);line-height:1.115;margin:22px 0;letter-spacing:-.043em;font-weight:730}h1 span{display:block}
+#desc{margin:0;color:#b1bfcb;line-height:1.85;font-size:clamp(15px,1.15vw,18px);max-width:24em}
+.acts{gap:24px;margin:28px 0 0;flex-wrap:wrap}.btn{display:inline-flex;gap:11px;padding:13px 23px;border-radius:7px;background:var(--orange);color:#130c08;font-weight:650;transition:background .16s}.btn:hover{background:#ff9a6a}
+.bare{color:#dde8f1;font-weight:550}.bare span{margin-left:7px;color:var(--orange)}
+#stats{margin:39px 0 0;display:flex;align-items:flex-start}#stats div{padding:0 clamp(11px,1.55vw,27px);border-left:1px solid #293c4a}#stats div:first-child{border-left:0;padding-left:0}#stats div:last-child{padding-right:0}
+dt{color:#98a9b8;font-size:13px;margin-bottom:5px;white-space:nowrap}dd{font:600 clamp(20px,1.7vw,27px) var(--mono);margin:0;white-space:nowrap}dd small{margin-left:5px;font:13px var(--mono);color:#a0b3bf}
+#stage{position:relative;isolation:isolate;align-self:center;width:107%;margin-left:-4%}
+iframe{display:block;border:0;background:var(--base)}
+#stage iframe,#poster{width:100%;height:auto;aspect-ratio:16/10.3;max-height:681px;mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent);border:0}
+#stage iframe{position:relative;z-index:1;opacity:0;transition:opacity .3s}
+#stage.loaded iframe{opacity:1}#stage.loaded #poster{visibility:hidden}
+#stage:after{content:"";position:absolute;inset:0 0 53px;z-index:2;pointer-events:none;background:linear-gradient(to bottom,var(--base),transparent 9%,transparent 83%,var(--base))}
+#poster{position:absolute;inset:0;object-fit:contain}
+#note{position:absolute;top:10px;right:9%;color:#9dadbb;display:flex;gap:8px;align-items:center;font-size:12px;pointer-events:none;z-index:3}
+#note svg{width:17px}
+.section{border-top:1px solid var(--line);padding:30px 0 46px}.bar{gap:22px;margin-bottom:20px}.bar h2,.bottom h2{font-size:23px;letter-spacing:-.02em;margin:0;font-weight:620}
+.bar small{font-size:13px;color:var(--muted)}
+#strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}
+.shot{display:block;text-align:left;position:relative}.still{position:relative;display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#13222d}
+.still img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .28s}.shot:hover img{transform:scale(1.045)}
+.still:after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid #eeeeee1c}
+.shot:hover .still:after{border-color:var(--orange)}.shot:hover strong{color:#ff905a}
+.shot strong{margin-top:12px;display:flex;align-items:center;gap:12px;font-size:16px;font-weight:500}.shot strong i{font:12px var(--mono);color:var(--orange)}.shot strong svg{width:15px;margin-left:auto;color:#9dadbc}
+.bottom{display:grid;grid-template-columns:1fr .85fr;gap:9%;padding:42px 0 49px}.bottom h2{margin-bottom:20px}.bottom p,.bottom blockquote{max-width:37em;color:#a8bbc9}.bottom blockquote{margin:13px 0 24px;padding-left:18px;border-left:2px solid var(--orange);line-height:1.9;color:#dbe6ef}.bottom code{font:15px var(--mono);color:#ffc098}
+#copy{display:inline-flex;align-items:center;gap:9px;border-radius:6px;background:#172531;border:1px solid #33424e;padding:9px 14px}.bottom a{margin-left:18px}.bottom .asset{margin:0;padding:11px 0;border-bottom:1px solid var(--line)}.asset small{font:12px var(--mono);color:var(--muted)}
+footer{border-top:1px solid var(--line);font-size:13px;color:#8da3b3;padding:20px 0 36px}
+footer .bar{margin:0}footer code{font-family:var(--mono)}
+dialog{padding:0;width:min(1350px,96vw);max-width:none;height:min(94dvh,calc(54vw + 170px));max-height:96dvh;border:1px solid #344651;border-radius:10px;background:#0c151e;box-shadow:0 15px 80px #000b;color:inherit}
+dialog::backdrop{background:#000c;backdrop-filter:blur(9px)}
+dialog .bar{height:49px;padding:0 15px 0 21px;margin:0;border-bottom:1px solid #273744}
+#exit{font-size:25px;width:37px;height:37px;line-height:1;border-radius:6px}#exit:hover{background:#273744}
+#viewer{width:100%;height:calc(100% - 49px)}body:has(dialog[open]){overflow:hidden}
+@media(max-width:1050px){
+header .wrap{gap:18px;min-height:72px}.brand b{font-size:17px}nav{gap:19px}nav button{font-size:14px}.group{gap:14px}.group .download{padding:7px 12px}
+.hero{grid-template-columns:39% 61%;min-height:0}.acts{gap:16px}.btn{padding:11px 18px;font-size:14px}#stats{margin-top:30px}
+#stage iframe,#poster{aspect-ratio:16/11.8}#note{right:10%}
+#strip{gap:14px}.shot strong{font-size:14px;gap:7px}
+}
+@media(max-width:850px){
+header .wrap{flex-wrap:wrap;gap:0;padding-top:17px}.brand svg{width:38px}.brand{gap:8px}.brand small{font-size:9px}.group{gap:12px}
+nav{width:100%;order:3;height:50px;gap:0;justify-content:space-between;margin-top:9px}nav button{flex:1}
+.hero{display:flex;flex-direction:column;padding:20px 0 26px;align-items:stretch}.copy{display:contents}
+.eyebrow{order:0;font-size:11px;justify-content:center}.eyebrow:before{display:none}h1{order:1;font-size:clamp(34px,7.6vw,52px);margin:11px 0 1px;text-align:center}h1 span{display:inline}
+#stage{order:2;width:108%;margin-left:-4%;max-width:100vw;align-self:center;margin-right:-4%}
+#stage iframe,#poster{aspect-ratio:16/10.7;min-height:266px;max-height:440px}#note{display:none}
+#desc{order:3;font-size:15px;margin:11px auto 14px;max-width:35em;text-align:center}
+.acts{order:4;justify-content:center;margin:0;gap:24px}#stats{order:5;justify-content:center}#stats div{padding:0 5vw;text-align:center}
+#strip{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:21px}.shot strong{font-size:14px;margin-top:6px}
+.bar h2,.bottom h2{font-size:20px}.bar small{font-size:12px}
+.bottom{display:block}.bottom article+article{margin-top:34px}.section{padding:22px 0 30px}
+footer .bar{align-items:flex-start;flex-direction:column;gap:6px}
+dialog{height:82dvh}
+}
+@media(max-width:510px){.group .download{font-size:12px}.group .github span{display:none}
+.wrap{width:91%}#stats{margin:23px 0 2px}#desc{text-align:left;line-height:1.72}dt{font-size:12px}dd{font-size:18px}#strip{gap:16px 10px}.shot strong svg{display:none}
+.bar small{max-width:57%;text-align:right}.bar{gap:6px}nav button{font-size:14px}
+dialog{height:min(83dvh,calc(54vw + 244px));width:98vw}dialog.parts{height:94dvh}dialog .bar{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<a class="brand" href="#reducer" aria-label="零一机械工坊首页">
+<svg viewBox="0 0 54 46" aria-hidden="true"><path fill="#ff763d" fill-rule="evenodd" d="M10 5h19l5 6-7 25-6 5H3l-3-6L7 10Zm6 8-6 20h9l6-20Zm25-8h13L44 41h-9l8-28h-5Z"/></svg>
+<span><b>零一机械工坊</b><small>01 MECH STUDIO</small></span>
+</a>
+<nav aria-label="选择机械"><button data-key="reducer">双级减速器</button><button data-key="tiller">旋耕机</button><button data-key="slide">双导杆滑台</button></nav>
+<div class="group">
+<a class="github" aria-label="GitHub 仓库" href="https://github.com/XiaoSiKe/01-mech-studio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.79-.25.79-.56v-2.16c-3.21.7-3.89-1.36-3.89-1.36-.53-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.78 2.73 1.27 3.39.97.11-.76.41-1.27.74-1.57-2.57-.3-5.28-1.29-5.28-5.73 0-1.26.45-2.3 1.19-3.11-.12-.29-.51-1.47.11-3.07 0 0 .97-.31 3.19 1.19a11.05 11.05 0 0 1 5.8 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.07a4.48 4.48 0 0 1 1.19 3.11c0 4.46-2.71 5.43-5.29 5.72.42.36.79 1.07.79 2.15v3.19c0 .31.22.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span></a>
+<a class="download" href="https://github.com/XiaoSiKe/01-mech-studio/releases/latest/download/swarm-cursor.zip"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载 Skill</a>
+</div></div>
+</header>
+<main class="wrap">
+<div class="hero">
+<div class="copy">
+<div class="eyebrow" id="serial"></div>
+<h1 id="model"></h1>
+<p id="desc"></p>
+<div class="acts"><button id="film" class="btn"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.8Q3 .6 4 1L15 7.4Q16 8 15 8.6L4 15Q3 15.5 3 14.2Z"/></svg>播放装配演示</button>
+<button class="bare" id="detail"></button></div>
+<dl id="stats"></dl>
+</div>
+<div id="stage">
+<img id="poster" alt="">
+<iframe title="可旋转三维模型" id="scene"></iframe>
+<span id="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 9a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0ZM12 6v5"/></svg>拖动旋转 · 双击复位</span>
+</div>
+</div>
+<section class="section"><div class="bar"><h2>分镜浏览</h2><small>点击跳到关键帧，按空格播放</small></div><div id="strip"></div></section>
+<section class="section bottom">
+<article><h2>用自己的课题开始</h2><p>把任务书、参考图、模型或录屏交给 Codex，指定要验证的动作。点击下方按钮复制当前示例的调用方式。</p>
+<blockquote id="prompt"></blockquote>
+<button id="copy">复制调用示例</button><a class="bare" href="https://github.com/XiaoSiKe/01-mech-studio#安装">查看安装说明 ↗</a></article>
+<article id="files"><h2>交互与工程资料</h2><div id="resources"></div></article>
+</section>
+</main>
+<footer class="wrap"><div class="bar"><span>教学模型与 CAD 动效模拟。几何推演不包含承载、疲劳或实机试验。</span><code>01 MECH STUDIO &nbsp; / &nbsp; v@VERSION@</code></div></footer>
+<dialog id="dialog"><div class="bar"><strong id="dialogTitle"></strong><button id="exit" aria-label="关闭">×</button></div><iframe id="viewer" title="机械演示播放器" allowfullscreen></iframe></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const folder='@BASE@',release='https://github.com/XiaoSiKe/01-mech-studio/releases/latest/download/';
+const samples={
+ reducer:{name:['双级斜齿','减速器'],id:'01  /  GEAR REDUCER',question:'看齿轮啮合',cue:4,copy:'48 支彩色光标同时画出轴、齿轮和箱体。揭开箱盖，看两对斜齿轮怎样把输出转速降到输入的 1/14。',stats:[['齿轮级数','2','级'],['总传动比','14∶1',''],['演示时长','20','s']],shots:[['sketch','并行绘图',2],['gears','齿轮装配',3],['close','箱盖就位',5],['reducer','整机展示',7]],prompt:'请用我的机械模型做群光标装配演示。从多个视角画出零件，沿装配方向合拢，靠近传动副看清啮合，再扫光切入整机展示。'},
+ tiller:{name:['侧传动','旋耕机'],id:'02  /  ROTARY TILLER',question:'试调间隙',cue:6,copy:'刀尖转到最高点时，离罩板还剩多少空间？拖动罩板，观察回转包络从留有间隙到刚好相切，再到发生干涉。',stats:[['装配实例','334','件'],['刀轴转速','216','r/min'],['名义间隙','37.733','mm']],shots:[['split','爆炸分解',3],['path','动力追踪',5],['tolerance','刀尖包络',6],['contact','假设干涉',7]],prompt:'按我的任务书做一套旋耕机结构方案。先交付可拆解的模型，再沿传动路线追到刀辊。算出刀尖与罩板的名义间隙，用同一套参数生成 CAD、Blender、计算说明和答辩 PPT。'},
+ slide:{name:['双导杆','滑台'],id:'03  /  LINEAR STAGE',question:'看端部余量',cue:6,copy:'滑块沿两根导杆往复运动。把它推到右端极限，用同一条基准线量出滑块端面和固定板之间的距离。',stats:[['给定行程','140','mm'],['往复频率','30','次/min'],['端部余量','15','mm']],shots:[['guide','部件分解',3],['rods','导向传递',5],['travel','极限行程',6],['slide','整机回看',8]],prompt:'设计一台行程 128 毫米、每分钟往复 24 次的双导杆滑台。生成可交互装配体，复算两个极限位置的余量，给出参数依据、调整建议和导师汇报材料。'}
+};
+const siteFiles=@FILES@;
+let key;
+function openScene(cue=0,parts=false,at=null){
+  const modal=$('dialog');
+  modal.classList.toggle('parts',parts);$('dialogTitle').textContent=samples[key].name.join('')+' · '+(parts?'交互拆解':'装配与推演');
+  $('viewer').src=folder+key+(parts?'-parts.html':'.html'+(at!==null?'?at='+at:cue?'?cue='+cue:''));
+  modal.showModal()
+}
+$('exit').onclick=()=>$('dialog').close();
+$('dialog').onclose=()=>{$('viewer').src='about:blank'};
+$('dialog').onclick=e=>{if(e.target===$('dialog'))$('dialog').close()};
+$('film').onclick=()=>openScene();$('detail').onclick=()=>openScene(samples[key].cue);
+function resource(name,kind,url){
+ const item=document.createElement('a');item.className='asset';item.href=url;item.target='_blank';item.rel='noopener';
+ item.innerHTML=name+'<small>'+kind+' ↗</small>';
+ $('resources').append(item);return item
+}
+function show(){
+  const hash=location.hash.slice(1);
+  key=Object.hasOwn(samples,hash)?hash:'reducer';
+  const s=samples[key];document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.key===key)));
+  $('serial').textContent=s.id;$('model').innerHTML=s.name.map(t=>'<span>'+t+'</span>').join('');
+  $('desc').textContent=s.copy;$('detail').innerHTML=s.question+'<span>↗</span>';
+  $('stats').innerHTML=s.stats.map(([k,n,u])=>'<div><dt>'+k+'</dt><dd>'+n+'<small>'+u+'</small></dd></div>').join('');
+  $('prompt').innerHTML='<code>$swarm-cursor</code> '+s.prompt;
+  $('stage').classList.remove('loaded');$('poster').src=folder+'media/'+key+'.webp';$('poster').alt=s.name.join('');
+  $('scene').src=folder+key+'.html?scene=1';$('strip').replaceChildren();
+  s.shots.forEach(([file,caption,cue],i)=>{
+    const button=document.createElement('button');button.className='shot';button.innerHTML='<span class="still"><img alt="" src="'+folder+'media/'+file+'.webp"></span><strong><i>0'+(i+1)+'</i>'+caption+'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2L14 8L4 14Z"/></svg></strong>';
+    const at={reducer:[2.421,5.783,11.399,14.51],tiller:[3.84,8.84,13.52,15.62].map(v=>v*1.8),slide:[4.52,8.39,13.52,19.33].map(v=>v*1.2)};
+    button.onclick=()=>openScene(cue,false,at[key][i]);$('strip').append(button)
+  });
+  $('resources').replaceChildren();
+  if(key!=='reducer'){
+    const a=resource('交互拆解与零件点选','3D',folder+key+'-parts.html');
+    a.onclick=e=>{if(!e.metaKey&&!e.ctrlKey){e.preventDefault();openScene(0,true)}}
+  }
+  resource('逐帧演示 · 独立打开','HTML',folder+key+'.html');
+  for(const r of siteFiles)resource(...r);
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.key});
+window.onhashchange=show;
+window.addEventListener('message',e=>{
+ if(e.source!==$('scene').contentWindow)return;
+ if(e.data==='01-mech/ready'){$('stage').classList.add('loaded');$('note').lastChild.textContent='拖动旋转 · 双击复位'}
+ if(e.data==='01-mech/static'){$('stage').classList.remove('loaded');$('note').lastChild.textContent='静态预览 · 启用 WebGL 2 可旋转'}
+});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').innerText);$('copy').textContent='已复制'}catch{
+ const range=document.createRange();range.selectNodeContents($('prompt'));const sel=getSelection();sel.removeAllRanges();sel.addRange(range);$('copy').textContent='已选中，按复制键即可'}
+ setTimeout(()=>$('copy').textContent='复制调用示例',2300)};
+show()
+</script>
+</body></html>

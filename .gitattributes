@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.layout binary
+*.webp binary
+*.jpg binary
+*.png binary
+*.gif binary
+swarm-cursor/assets/three-r174.min.js linguist-vendored=true
+swarm-cursor/assets/three-r174.min.js -diff -whitespace

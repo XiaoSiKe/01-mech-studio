@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>机械结构演示</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#112925;--sub:#58716a;--green:#087b53;--rule:#d7e1dd;--paper:#f9fbfa;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;color:var(--ink);background:var(--paper);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+button,input,select{font:inherit;color:inherit;cursor:pointer}button{border:0;background:none;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:7px;transition:.17s}button:hover,button:focus-visible{background:#e2efe8}button:active{transform:scale(.97)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #25a16e;outline-offset:2px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+header{height:68px;display:flex;align-items:center;padding:0 30px;gap:15px;border-bottom:1px solid var(--rule);background:white}
+.mark{width:31px;height:34px;stroke-width:2;stroke:#087b53}.brand{font-weight:740;font-size:17px;letter-spacing:.03em}.sep{height:20px;border-left:1px solid var(--rule)}.code{font:13px var(--mono);color:var(--sub)}.grow{flex:1}
+#tour,#full,#reset,#focus{border:1px solid #d3dfda;border-radius:7px;padding:8px 13px;font-size:13px}.active,#tour.active{color:white;background:var(--green);border-color:var(--green)}
+#full,#reset{padding:9px}main{display:grid;grid-template-columns:minmax(0,1fr) 294px;min-height:660px;height:calc(100dvh - 68px)}
+section{position:relative;display:flex;flex-direction:column;min-width:0}
+#stage{position:relative;overflow:hidden;flex:1;isolation:isolate;background:radial-gradient(ellipse at 49% 42%,#fcfefa 0%,#f0f5f1 63%,#e4ede9);min-height:340px}
+#stage:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,#2456450a 1px,transparent 1px),linear-gradient(to bottom,#2456450a 1px,transparent 1px);background-size:36px 36px;mask-image:radial-gradient(ellipse,#0001,#000c 75%)}
+#stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab}#stage canvas:active{cursor:grabbing}
+#head{position:absolute;left:34px;top:27px;max-width:65%;pointer-events:none}h1,h2,p,h3{margin:0}
+h1{font-size:clamp(25px,2.7vw,43px);font-weight:700;letter-spacing:.025em;line-height:1.25}#sub{font-size:14px;margin-top:7px;color:var(--sub)}#views{position:absolute;top:30px;right:25px;display:flex;gap:5px}#views button{background:#ffffffbc;padding:7px 11px;border:1px solid var(--rule);border-radius:6px;font-size:12px}#views button:hover{background:#def4e4}
+#stats{position:absolute;left:34px;bottom:23px;display:flex;gap:0;pointer-events:none;background:rgba(250,253,251,.91);backdrop-filter:blur(5px);padding:9px 12px;border-radius:6px;max-width:calc(100% - 45px);flex-wrap:wrap}#stats:empty{display:none}#stats div{display:grid;gap:3px;border-left:1px solid #bccfc6;padding:0 21px}#stats div:first-child{border:0;padding-left:0}#stats span{font-size:12px;color:var(--sub)}#stats b{font:600 17px var(--mono);letter-spacing:-.03em}
+#tip{position:absolute;bottom:26px;right:25px;color:var(--sub);font-size:12px;pointer-events:none}
+#legend{position:absolute;bottom:88px;left:50%;transform:translateX(-50%);display:flex;justify-content:center;flex-wrap:wrap;gap:3px;width:96%;pointer-events:none}#legend button{pointer-events:auto;border-radius:5px;font-size:13px;background:#ffffffd9;border:1px solid #d2dcd6;padding:6px 12px}#legend button.hot{background:#ffc34b;border-color:#d99915;color:#1a2821;font-weight:600}
+#tray{background:#fff;border-top:1px solid var(--rule);padding:18px 28px 21px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}#modes{display:flex;background:#edf2ef;border-radius:9px;padding:4px;gap:1px}#modes button{padding:8px 15px;font-weight:550;border-radius:6px;font-size:14px;color:#596e67}
+#modes button.on{box-shadow:0 1px 4px #00281a12;color:white;background:#105e45}#controls{display:flex;align-items:center;gap:12px;flex:1;min-width:225px}#play{background:#122f28;color:#fff;border-radius:50%;width:39px;height:39px;flex-shrink:0}#play:hover{background:#168056}#rate{border:0;background:#f1f6f3;border-radius:5px;padding:6px 4px;font:13px var(--mono)}#controlLabel{white-space:nowrap;color:var(--sub);font-size:12px}input[type=range]{min-width:55px;flex:1;accent-color:var(--green);height:5px}
+aside{border-left:1px solid var(--rule);padding:24px 22px 20px;overflow:auto;display:flex;flex-direction:column;background:#fff}
+#asideHead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}h2{font-size:18px}#total{font:12px var(--mono);color:var(--sub)}
+#parts{margin:0 -7px;display:grid;gap:2px}#parts button{text-align:left;padding:10px 12px;justify-content:flex-start;border-radius:6px;gap:14px}#parts i{font:12px var(--mono);font-style:normal;color:#85968e}#parts small{margin-left:auto;font:13px var(--mono);color:var(--sub)}#parts .on{font-weight:bold;color:var(--green);background:#e5f4ec}
+#info{border-top:1px solid var(--rule);margin-top:18px;padding-top:18px;flex:1}#info small{display:block;font:12px var(--mono);color:var(--green);margin-bottom:9px}h3{font-size:18px;line-height:1.48}#detail{margin-top:9px;color:var(--sub);line-height:1.8;font-size:14px}#extra{margin-top:12px;display:grid;gap:6px}
+#extra button{justify-content:space-between;border:1px solid var(--rule);border-radius:6px;text-align:left;padding:8px 9px;font-size:12px;white-space:normal}#extra .warn{background:#fff1ec;color:#b13320;border-color:#efac9e}#extra .cur{border-color:#20805d;background:#eaf8f2}
+#foot{color:#61776e;font-size:12px;margin-top:16px;border-top:1px solid var(--rule);padding-top:13px}#error{position:absolute;top:45%;left:12%;right:12%;text-align:center}
+@media(max-width:1180px){main{grid-template-columns:minmax(0,1fr) 260px}#tray{gap:9px;padding:12px 20px}#modes button{padding:8px 10px}#tip{display:none}#stats div{padding:0 12px}aside{padding:20px 15px}#parts button{padding:8px 10px}#views{right:16px}#head{left:24px}#stats{left:24px}}
+@media(max-width:960px){#tray{flex-direction:column;align-items:stretch}#modes button{flex:1}#head{top:19px;max-width:70%}#views{top:20px}#views button{padding:6px 8px}#sub{font-size:12px}#stats b{font-size:14px}#stats span{font-size:11px}}
+@media(max-width:760px){header{padding:0 14px;gap:9px;height:56px}.brand{font-size:15px}.sep,.code{display:none}.mark{width:25px}#tour{font-size:12px;padding:7px}#full{padding:7px}main{display:block;min-height:0;height:auto}#stage{flex:none;height:clamp(345px,56dvh,580px)}#head{top:18px;left:16px}#views{top:auto;bottom:66px;right:12px}#views button{padding:5px 8px;font-size:11px}#stats{left:16px;bottom:14px}#stats div{padding:0 11px}#stats b{font-size:13px}#legend{bottom:98px}#legend button{font-size:11px;padding:3px 6px}#tray{padding:10px 12px}#modes button{padding:9px 4px;font-size:13px}aside{border-top:1px solid var(--rule);padding:17px 19px;overflow:visible}#info{order:-1;border:0;padding:0 0 15px;margin:0 0 15px;border-bottom:1px solid var(--rule)}#parts{grid-template-columns:repeat(2,minmax(0,1fr))}#parts button{gap:8px;padding:7px;font-size:13px;white-space:normal}#parts small{font-size:11px}#detail{font-size:13px}#info small{margin-bottom:5px}h3{font-size:16px}#extra:empty{display:none}#stage:fullscreen{height:100dvh}}
+@media(max-height:750px) and (min-width:761px){main{min-height:565px}#parts button{padding:6px 9px}aside{padding:16px 18px}#info{margin-top:12px;padding-top:12px}}
+</style>
+<header>
+<svg class="mark" viewBox="0 0 31 34"><path d="M15.5 2 29 9.5V24.5L15.5 32 2 24.5V9.5Z M2 9.5 15.5 17 29 9.5 M15.5 17V32 M9 6 22 13.6V21 M8 16v5l3.5 2"/></svg>
+<span class="brand">机械结构演示</span><span class="sep"></span><span class="code" id="code"></span><span class="grow"></span>
+<button id="tour"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="15" rx="2"/><path d="m10 8 5 3.5-5 3.5ZM8 22h8"/></svg><span>自动讲解</span></button>
+<button id="full" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</header>
+<main><section>
+<div id="stage">
+<div id="error">正在建立三维场景…</div>
+<div id="head"><h1></h1><p id="sub"></p></div>
+<div id="views"><button id="front">正视</button><button id="side">侧视</button><button id="reset" title="重置视角" aria-label="重置视角"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button></div>
+<div id="stats"></div><div id="tip">拖动旋转　滚轮缩放　点选零件</div><div id="legend"></div></div>
+<div id="tray"><div id="modes"></div>
+<div id="controls"><button id="play" aria-label="暂停"></button>
+<span id="controlLabel">运动相位</span><input type="range" id="progress" aria-label="运动相位" min="0" max="1000" value="0">
+<select id="rate" aria-label="演示速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1.0×</option><option value="2">2.0×</option></select>
+</div></div>
+</section>
+<aside><div id="asideHead"><h2>结构索引</h2><span id="total"></span></div><div id="parts"></div>
+<div id="info"><small id="tag"></small><h3 id="focusTitle"></h3><p id="detail"></p><div id="extra"></div></div>
+<div id="foot"></div></aside></main>
+<script>const D=__PROJECT__;</script>
+<script>/*__LICENSE__*/__THREE__</script>
+<script>__APP__</script></html>

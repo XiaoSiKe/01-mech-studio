@@ -1,0 +1,65 @@
+{
+  "code": "RT08",
+  "rev": "A",
+  "n_parts": 334,
+  "n_definitions": 59,
+  "n_step": 334,
+  "invalid_step": 0,
+  "volume_mm3": 88504159.9801,
+  "readback_mm3": 88504159.9801,
+  "step_ok": true,
+  "profiles": "Local XY, mm, initial profiles only. Not production drawings.",
+  "scan": {
+    "pairs_total": 55611,
+    "candidates": 213,
+    "intersections_mm3": [
+      [
+        "F04-001",
+        "F05-001",
+        307.87608
+      ],
+      [
+        "F07-001",
+        "G02-001",
+        1456.10458
+      ],
+      [
+        "F07-001",
+        "G04-002",
+        686.57389
+      ],
+      [
+        "F04-002",
+        "F05-002",
+        307.87608
+      ],
+      [
+        "F07-002",
+        "G02-001",
+        1456.10458
+      ],
+      [
+        "F07-002",
+        "G04-004",
+        686.57389
+      ],
+      [
+        "W04-014",
+        "F18-001",
+        3202.53914
+      ],
+      [
+        "W04-015",
+        "F18-001",
+        4950.0
+      ],
+      [
+        "W04-016",
+        "F18-001",
+        3202.53914
+      ]
+    ],
+    "unchecked": [],
+    "method": "Static initial pose. AABB overlap > 1e-6 mm, then OCCT common volume > 1e-4 mm^3. Contact, tolerance stacks and motion not evaluated."
+  }
+}
