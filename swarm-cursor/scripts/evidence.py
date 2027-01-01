@@ -41,6 +41,61 @@ def proof(d):
         or not 0 <= pr["check"] < len(d["checks"])
     ):
         raise ValueError("probe.check 必须是已有判据的零基序号")
+    if pr.get("kind") == "flange":
+        plates = [p for p in d["parts"] if p["key"] == pr.get("plate")]
+        drive = d["drives"].get(pr.get("drive"), {})
+        if (
+            len(plates) != 1
+            or drive.get("kind") != "rotate"
+            or drive.get("axis") != "x"
+            or not drive["rpm"]
+        ):
+            raise ValueError("法兰复算需单一圆盘和 X 轴回转驱动")
+        plate = plates[0]
+        r = plate["outer"]
+        check = d["checks"][pr["check"]]
+        if (
+            not isinstance(r, (int, float))
+            or plate["drive"] != pr["drive"]
+            or plate["void"]
+            or plate["basis"] != [[0, 1, 0], [0, 0, 1], [1, 0, 0]]
+            or list(plate["p"][1:]) != list(drive["pivot"][1:])
+            or plate["group"] not in check["groups"]
+        ):
+            raise ValueError("法兰复算需要同心的 X 法向圆盘和有效判据")
+        holes = [[i, x, y, a] for i, (x, y, a) in enumerate(plate["holes"]) if math.hypot(x, y) > 1e-7]
+        if not holes:
+            raise ValueError("没有偏离轴心的孔")
+        i, x, y, a = max(holes, key=lambda t: round(math.hypot(t[1], t[2]) + t[3], 9))
+        pc = math.hypot(x, y)
+        amount = r - pc - a
+        if (
+            check["unit"] != "mm"
+            or check["rule"] not in (">", ">=")
+            or not math.isclose(amount, check["value"], abs_tol=0.00051)
+        ):
+            raise ValueError("法兰外缘余量与校核表不一致")
+        return dict(
+            kind="flange",
+            drive=pr["drive"],
+            plateGroup=plate["group"],
+            fixedID=plate["id"],
+            instance="孔 " + str(i + 1),
+            trial=0,
+            unit="mm",
+            radius=r,
+            center=[plate["p"][0] - plate["h"] / 2, *plate["p"][1:]],
+            holes=holes,
+            focus=i,
+            pitch=pc,
+            holeRadius=a,
+            phase=math.atan2(x, y),
+            value=amount,
+            name=check["name"],
+            limit=check["limit"],
+            rule=check["rule"],
+            passes=passed(check),
+        )
     if pr.get("drive") not in d["drives"] or not pr.get("moving") or not pr.get("plate"):
         raise ValueError("请填写测量件、固定件及可用驱动")
     drive = d["drives"][pr["drive"]]

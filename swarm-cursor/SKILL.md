@@ -1,13 +1,25 @@
 ---
 name: swarm-cursor
-description: 零一机械工坊。用户说 swarm_cursor、群光标、彩色鼠标协作画机械、SW 建模特效、机械原理动效、地理推理式机械分析、机械结构自动建模、机械毕业设计全套、开题中期或机械答辩时使用。支持从任务书到离线三维 HTML、装配与动力演示、SolidWorks 宏源码、STEP、图纸、Blender、可复算校核、科普短片和可编辑汇报。仅处理当前要求的范围。
+description: 零一机械工坊。用于豆包或 Codex 的 Blender 建模、参考图匹配、材质、动画、灯光、渲染和导出，以及 SW 群光标装配、机械原理推演、工程校核与毕业答辩。用户说连接 BL、用 Blender 做模型、swarm_cursor 或机械毕设全套时使用。按建模要求选取专项，优先调用可用工具完成真实交付。
+metadata:
+  display_name: "零一机械工坊"
+  display_description: "选择这一个技能，附建模要求或参考图。按需调用 Blender 制作模型、分解动画和渲染图，也能生成结构校核与答辩材料。"
+  icon: "./assets/icon.png"
+  version: "1.2.0"
 ---
 
 # 零一机械工坊
 
-以能检查的模型贯穿项目。先找机器上决定结果的一个动作，明确输入、固定件、运动副、输出和读数依据。只要演示就先出能看的版本，要求全套时继续做完设计、校核、推演和汇报。这个目录已经带齐三个模块、渲染器与示例源，其他同名技能无需安装。
+以能检查的模型贯穿项目。先找机器上决定结果的一个动作，明确输入、固定件、运动副、输出和读数依据。只要演示就先出能看的版本，要求全套时继续做完设计、校核、推演和汇报。本包只有一个入口。已内置机械设计、原理片、空间推演和 Blender 专项资料。无需用户逐项选择或安装。
 
-如需确认依赖，从技能目录运行 `python3 -B scripts/studio.py doctor`。基础构建仅需 Python 3.9 以上标准库。用 `--example tiller --stations 6 --rpm 450` 或 `--example slide --stroke 128 --rate 24` 可快速验证换参数。对群光标演示与推演 HTML，打开同一文件时在网址末尾加 `?scene=1` 可以直接检查三维姿态，默认打开是带分镜的播放器。
+## 选择技能并给出建模要求时
+
+1. 从本条要求和附件识别对象、尺寸或比例、用途、风格、输出格式和保留项。用户说“连接 BL”时先验证连接。要模型时直接完成建模和回读。只要说明、规划或排错时按指定范围处理。
+2. 按[连接与建模](references/blender-bridge.md)检查工具清单。已有 BlenderMCP 时先读当前场景。新建项目可直接调 `mech_blender_probe` 和 `mech_blender_build`，或在有本机执行权的环境中从本技能目录运行 `python3 -B scripts/blender.py connect`。只在工具成功返回后说明已连通，并说明是已有窗口还是独立后台进程。当前窗口不可达时不能把新后台场景当成原场景。没有本地工具时给可执行的项目脚本或建模清单和最短接入说明。
+3. 按[专项索引](references/blender/index.md)或 `scripts/blender.py plan "建模要求"` 选本题所需的几份资料。[总导演](references/blender/blender-director/guide.md)帮助安排顺序，[硬表面](references/blender/hard-surface/guide.md)、[材质](references/blender/materials/guide.md)、[摄影机](references/blender/camera-cinematography/guide.md)和[动画](references/blender/animation/guide.md)按题材取舍。参考图任务先看[相机与轮廓比对](references/blender/references/reference-image-match.md)。保留原有工作，先定比例和大形，再补连接、倒角、表面和灯光。不要把外观倒角等同于设计尺寸。
+4. 用[复核流程](references/blender/qa-review/guide.md)检查实际生成的文件、单位、基点、运动和预览。写清交付路径、验证结果与尚缺条件。用户指定打开时，在新窗口显示结果。现有项目先读后改，保留原件。外部生成或收费服务只在用户指定并授权后使用。
+
+如需确认依赖，从技能目录运行 `python3 -B scripts/studio.py doctor`。基础构建仅需 Python 3.9 以上标准库。用 `--example tiller --stations 6 --rpm 450` 或 `--example slide --stroke 128 --rate 24` 可快速验证换参数。联轴器用 `--example coupling --diameter 160 --bore 40 --bolts 6`。对群光标演示与推演 HTML，打开同一文件时在网址末尾加 `?scene=1` 可以直接检查三维姿态，默认打开是带分镜的播放器。
 
 ## 按素材开始
 

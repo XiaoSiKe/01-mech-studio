@@ -1,0 +1,4 @@
+[
+  {"kind":"box","label":"安装底座","size":[115,80],"thickness":8,"center":[0,0,0],"color":"#175467","holes":[[-42,0,5],[42,0,5]]},
+  {"kind":"disc","label":"空心轴套","radius":26,"thickness":24,"center":[0,0,16],"color":"#93ADBD","holes":[[0,0,14]],"spread":[0,0,35]}
+]

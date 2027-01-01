@@ -12,6 +12,7 @@ import zipfile
 
 sys.dont_write_bytecode = True
 from showcase import REPO, SKILL, build
+from skill_check import verify_zip
 
 sys.path.insert(0, str(SKILL / "modules/design/scripts"))
 from tiller import design
@@ -39,7 +40,7 @@ def archive(target, namespace, files):
                 for fragment in [b"/Users/", b"/private/var/folders/", b"file:///", b"\\Users\\"]
             ):
                 raise ValueError(f"Check local references in {relative}")
-            z.writestr(namespace + "/" + relative, content)
+            z.writestr((namespace + "/" if namespace else "") + relative, content)
     with zipfile.ZipFile(target) as z:
         if z.testzip() or len({q.casefold() for q in z.namelist()}) != len(z.namelist()):
             raise ValueError("Archive verification failed")
@@ -115,16 +116,47 @@ def sample_files(folder):
     return [(q, folder / q) for q in names]
 
 
+def blender_files(folder):
+    from coupling import design as coupling
+
+    data = json.loads((folder / "assembly.json").read_text(encoding="utf8"))
+    report = json.loads((folder / "inspection.json").read_text(encoding="utf8"))
+    if (
+        data != json.loads(json.dumps(coupling().data))
+        or not report.get("verified")
+        or report["part_ids"] != sorted(p["id"] for p in data["parts"])
+    ):
+        raise ValueError("Only the verified, default FC01 model can be distributed")
+    return [
+        (name, folder / name)
+        for name in [
+            "FC01.blend",
+            "assembly.glb",
+            "assembly.png",
+            "exploded.png",
+            "assembly.json",
+            "inspection.json",
+        ]
+    ]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument(
         "--rt08", type=Path, help="New public --example tiller --full build, without personal work"
     )
+    parser.add_argument("--fc01", type=Path, help="Output of blender.py model --example coupling")
     args = parser.parse_args()
     dest = args.output.resolve()
     dest.mkdir(parents=True, exist_ok=False)
-    archive(dest / "swarm-cursor.zip", "swarm-cursor", source_files())
+    sources = source_files()
+    archive(dest / "swarm-cursor.zip", "swarm-cursor", sources)
+    doubao = dest / "01-mech-doubao.zip"
+    archive(doubao, "", sources)
+    print("Doubao", verify_zip(doubao))
+    if args.fc01:
+        archive(dest / "FC01-blender.zip", "FC01", blender_files(args.fc01))
     with TemporaryDirectory() as td:
         site = Path(td) / "gallery"
         build(site)

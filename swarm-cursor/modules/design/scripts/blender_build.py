@@ -107,7 +107,26 @@ def mesh(p):
         want, check.calc_volume(), rel_tol=2e-4
     ):
         raise ValueError("Tessellation error " + p["key"])
+    # Clean up long sliver triangles around holes before the live bevel.
+    # Keep the result only if its volume and manifold topology are unchanged.
+    if len(p["holes"]) > 1:
+        bmesh.ops.dissolve_limit(
+            check,
+            angle_limit=0.0001,
+            verts=list(check.verts),
+            edges=list(check.edges),
+            use_dissolve_boundaries=False,
+        )
+        check.normal_update()
+        if all(e.is_manifold for e in check.edges) and math.isclose(
+            want, check.calc_volume(), rel_tol=2e-4
+        ):
+            check.to_mesh(geom)
+            geom.update()
     check.free()
+    if isinstance(o, (float, int)) and o > 0:
+        for polygon in geom.polygons:
+            polygon.use_smooth = abs(polygon.normal.z) < 0.01
     return geom
 
 
@@ -193,9 +212,10 @@ for p in d["parts"]:
     ob.rotation_mode = "QUATERNION"
     ob.rotation_quaternion = Matrix(p["basis"]).transposed().to_quaternion()
     bevel = ob.modifiers.new("展示倒角", "BEVEL")
-    bevel.width = min(0.0017, p["h"] * 0.00011)
+    bevel.width = 0.0 if len(p["holes"]) > 1 else min(0.0017, p["h"] * 0.00011)
     bevel.segments = 3
-    bevel.harden_normals = True
+    bevel.harden_normals = False
+    bevel.use_clamp_overlap = True
     bevel.limit_method = "ANGLE"
     bevel.angle_limit = 0.38
     parts.append(ob)

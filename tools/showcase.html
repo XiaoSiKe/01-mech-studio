@@ -86,6 +86,16 @@ dialog{height:82dvh}
 .bar small{max-width:57%;text-align:right}.bar{gap:6px}nav button{font-size:14px}
 dialog{height:min(83dvh,calc(54vw + 244px));width:98vw}dialog.parts{height:94dvh}dialog .bar{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+.group a.doubao{color:#14262b;background:#dceaf3;border-color:#dceaf3}
+.group a.doubao:hover{background:var(--orange);color:#111;border-color:var(--orange)}
+.group{gap:12px}.group .download{padding:8px 12px}
+#blend{padding:24px 0;border-top:1px solid var(--line)}
+#blendRow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#blendRow img{display:block;width:100%;border-radius:8px}
+@media(max-width:1100px){nav{gap:13px}.group .github span{display:none}.group .download{font-size:13px}}
+@media(max-width:560px){.brand b{font-size:15px}.brand small{font-size:8px}.brand svg{width:31px}.group{gap:6px}.group .download{font-size:12px;padding:6px 8px}.group .download svg{display:none}nav button{font-size:13px}nav{gap:4px}.bar{flex-wrap:wrap}}
+@media(max-width:380px){.brand svg{display:none}.group .download{padding:6px}.group .github{display:none}nav button{font-size:12px}}
 </style>
 </head>
 <body>
@@ -95,10 +105,11 @@ dialog{height:min(83dvh,calc(54vw + 244px));width:98vw}dialog.parts{height:94dvh
 <svg viewBox="0 0 54 46" aria-hidden="true"><path fill="#ff763d" fill-rule="evenodd" d="M10 5h19l5 6-7 25-6 5H3l-3-6L7 10Zm6 8-6 20h9l6-20Zm25-8h13L44 41h-9l8-28h-5Z"/></svg>
 <span><b>零一机械工坊</b><small>01 MECH STUDIO</small></span>
 </a>
-<nav aria-label="选择机械"><button data-key="reducer">双级减速器</button><button data-key="tiller">旋耕机</button><button data-key="slide">双导杆滑台</button></nav>
+<nav aria-label="选择机械"><button data-key="reducer">双级减速器</button><button data-key="tiller">旋耕机</button><button data-key="slide">双导杆滑台</button><button data-key="coupling">联轴器</button></nav>
 <div class="group">
 <a class="github" aria-label="GitHub 仓库" href="https://github.com/XiaoSiKe/01-mech-studio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.79-.25.79-.56v-2.16c-3.21.7-3.89-1.36-3.89-1.36-.53-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.78 2.73 1.27 3.39.97.11-.76.41-1.27.74-1.57-2.57-.3-5.28-1.29-5.28-5.73 0-1.26.45-2.3 1.19-3.11-.12-.29-.51-1.47.11-3.07 0 0 .97-.31 3.19 1.19a11.05 11.05 0 0 1 5.8 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.07a4.48 4.48 0 0 1 1.19 3.11c0 4.46-2.71 5.43-5.29 5.72.42.36.79 1.07.79 2.15v3.19c0 .31.22.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span></a>
-<a class="download" href="https://github.com/XiaoSiKe/01-mech-studio/releases/latest/download/swarm-cursor.zip"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载 Skill</a>
+<a class="download" href="https://github.com/XiaoSiKe/01-mech-studio/releases/latest/download/swarm-cursor.zip"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Codex 版</a>
+<a class="download doubao" href="https://github.com/XiaoSiKe/01-mech-studio/releases/latest/download/01-mech-doubao.zip">豆包版</a>
 </div></div>
 </header>
 <main class="wrap">
@@ -118,8 +129,10 @@ dialog{height:min(83dvh,calc(54vw + 244px));width:98vw}dialog.parts{height:94dvh
 </div>
 </div>
 <section class="section"><div class="bar"><h2>分镜浏览</h2><small>点击跳到关键帧，按空格播放</small></div><div id="strip"></div></section>
+<section id="blend" hidden><div class="bar"><h2>Blender 实渲</h2><a href="https://github.com/XiaoSiKe/01-mech-studio/releases/latest/download/FC01-blender.zip" class="bare">下载 .blend、GLB 和回读记录 ↗</a></div>
+<div id="blendRow"><img src="media/blender-fc01.webp" loading="lazy" alt="同一版蓝绿色凸缘联轴器的 Blender 总装图"><img src="media/blender-exploded.webp" loading="lazy" alt="凸缘联轴器的 Blender 分解图"></div></section>
 <section class="section bottom">
-<article><h2>用自己的课题开始</h2><p>把任务书、参考图、模型或录屏交给 Codex，指定要验证的动作。点击下方按钮复制当前示例的调用方式。</p>
+<article><h2>用自己的课题开始</h2><p>选择「零一机械工坊」，把建模要求和参考图一起发给豆包或 Codex。直接调用本机 Blender 需要已授权的本地工具或连接器。</p>
 <blockquote id="prompt"></blockquote>
 <button id="copy">复制调用示例</button><a class="bare" href="https://github.com/XiaoSiKe/01-mech-studio#安装">查看安装说明 ↗</a></article>
 <article id="files"><h2>交互与工程资料</h2><div id="resources"></div></article>
@@ -131,6 +144,7 @@ dialog{height:min(83dvh,calc(54vw + 244px));width:98vw}dialog.parts{height:94dvh
 const $=id=>document.getElementById(id);
 const folder='@BASE@',release='https://github.com/XiaoSiKe/01-mech-studio/releases/latest/download/';
 const samples={
+ coupling:{name:['六孔凸缘','联轴器'],id:'04  /  FLANGE COUPLING',question:'看孔壁余量',cue:6,copy:'沿轴向拆开两片法兰，观察六组紧固件如何定位。切换到正视图，量出螺栓孔壁到法兰外缘的最短距离。',stats:[['法兰外径','160','mm'],['轴孔直径','40','mm'],['装配实例','52','件']],shots:[['flange-sketch','轮廓投影',2],['flange-parts','轴向分解',3],['flange-drive','传动路径',5],['flange-check','孔壁余量',6]],prompt:'请连接 Blender，做一个六孔凸缘联轴器。法兰外径 160 mm，轴孔 40 mm，螺栓分布圆直径 120 mm。检查孔壁余量，导出可编辑的 .blend、总装图、分解图和 GLB。'},
  reducer:{name:['双级斜齿','减速器'],id:'01  /  GEAR REDUCER',question:'看齿轮啮合',cue:4,copy:'48 支彩色光标同时画出轴、齿轮和箱体。揭开箱盖，看两对斜齿轮怎样把输出转速降到输入的 1/14。',stats:[['齿轮级数','2','级'],['总传动比','14∶1',''],['演示时长','20','s']],shots:[['sketch','并行绘图',2],['gears','齿轮装配',3],['close','箱盖就位',5],['reducer','整机展示',7]],prompt:'请用我的机械模型做群光标装配演示。从多个视角画出零件，沿装配方向合拢，靠近传动副看清啮合，再扫光切入整机展示。'},
  tiller:{name:['侧传动','旋耕机'],id:'02  /  ROTARY TILLER',question:'试调间隙',cue:6,copy:'刀尖转到最高点时，离罩板还剩多少空间？拖动罩板，观察回转包络从留有间隙到刚好相切，再到发生干涉。',stats:[['装配实例','334','件'],['刀轴转速','216','r/min'],['名义间隙','37.733','mm']],shots:[['split','爆炸分解',3],['path','动力追踪',5],['tolerance','刀尖包络',6],['contact','假设干涉',7]],prompt:'按我的任务书做一套旋耕机结构方案。先交付可拆解的模型，再沿传动路线追到刀辊。算出刀尖与罩板的名义间隙，用同一套参数生成 CAD、Blender、计算说明和答辩 PPT。'},
  slide:{name:['双导杆','滑台'],id:'03  /  LINEAR STAGE',question:'看端部余量',cue:6,copy:'滑块沿两根导杆往复运动。把它推到右端极限，用同一条基准线量出滑块端面和固定板之间的距离。',stats:[['给定行程','140','mm'],['往复频率','30','次/min'],['端部余量','15','mm']],shots:[['guide','部件分解',3],['rods','导向传递',5],['travel','极限行程',6],['slide','整机回看',8]],prompt:'设计一台行程 128 毫米、每分钟往复 24 次的双导杆滑台。生成可交互装配体，复算两个极限位置的余量，给出参数依据、调整建议和导师汇报材料。'}
@@ -155,16 +169,16 @@ function resource(name,kind,url){
 function show(){
   const hash=location.hash.slice(1);
   key=Object.hasOwn(samples,hash)?hash:'reducer';
-  const s=samples[key];document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.key===key)));
+  $('blend').hidden=key!=='coupling';const s=samples[key];document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.key===key)));
   $('serial').textContent=s.id;$('model').innerHTML=s.name.map(t=>'<span>'+t+'</span>').join('');
   $('desc').textContent=s.copy;$('detail').innerHTML=s.question+'<span>↗</span>';
   $('stats').innerHTML=s.stats.map(([k,n,u])=>'<div><dt>'+k+'</dt><dd>'+n+'<small>'+u+'</small></dd></div>').join('');
-  $('prompt').innerHTML='<code>$swarm-cursor</code> '+s.prompt;
+  $('prompt').innerHTML=s.prompt;
   $('stage').classList.remove('loaded');$('poster').src=folder+'media/'+key+'.webp';$('poster').alt=s.name.join('');
   $('scene').src=folder+key+'.html?scene=1';$('strip').replaceChildren();
   s.shots.forEach(([file,caption,cue],i)=>{
     const button=document.createElement('button');button.className='shot';button.innerHTML='<span class="still"><img alt="" src="'+folder+'media/'+file+'.webp"></span><strong><i>0'+(i+1)+'</i>'+caption+'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2L14 8L4 14Z"/></svg></strong>';
-    const at={reducer:[2.421,5.783,11.399,14.51],tiller:[3.84,8.84,13.52,15.62].map(v=>v*1.8),slide:[4.52,8.39,13.52,19.33].map(v=>v*1.2)};
+    const at={coupling:[1.65,3.64,8.39,13.52].map(v=>v*1.2),reducer:[2.421,5.783,11.399,14.51],tiller:[3.84,8.84,13.52,15.62].map(v=>v*1.8),slide:[4.52,8.39,13.52,19.33].map(v=>v*1.2)};
     button.onclick=()=>openScene(cue,false,at[key][i]);$('strip').append(button)
   });
   $('resources').replaceChildren();

@@ -4,6 +4,10 @@
 
 运行 `python3 -B scripts/studio.py doctor` 查看 Python、浏览器、CAD、Blender 与导出环境。可加 `--json` 给自动化脚本使用。在 Windows 上将命令开头的 `python3` 换成 `py -3`。本机有公共渲染入口时优先使用，其他电脑使用当前 Python。
 
+## Blender 与工坊模型相互复用
+
+从[连接说明](blender-bridge.md)开始。`scripts/blender.py model` 产生的 assembly.json 可以作为 studio.py 的输入，已有的工坊项目也可通过 `scripts/blender.py model 新目录 --input "项目/02 设计资料/assembly.json"` 新建可回读的 Blender 和 GLB 文件。需要重新建模时调整源参数，保持实例编号与图号。
+
 ## 从题目到可交互模型
 
 1. 先提取任务书中的刚性指标和验收格式，按[方案与校核](../modules/design/references/design.md)选工况。列出决定运动的参数与依赖关系、已知尺寸的来源、要验证的最坏位置和已有资产。无尺度照片只做概念初版。对陌生设备优先查制造商原图、标准和论文。
@@ -21,6 +25,7 @@ python3 -B scripts/studio.py check 方案B
 
 ```sh
 python3 -B scripts/studio.py build 旋耕机 --example tiller --full
+python3 -B scripts/studio.py build 联轴器 --example coupling --diameter 160 --bore 40 --bolts 6 --pitch 120 --full
 python3 -B scripts/studio.py build 六组刀盘 --example tiller --stations 6 --rpm 450
 python3 -B scripts/studio.py build 滑台 --example slide --stroke 120 --rate 25 --cad
 ```

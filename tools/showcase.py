@@ -17,6 +17,7 @@ from runtime import VERSION
 
 RELEASE = "https://github.com/XiaoSiKe/01-mech-studio/releases/latest/download/"
 REMOTE = [
+    ["Blender · 六孔联轴器源工程", "ZIP", RELEASE + "FC01-blender.zip"],
     ["旋耕机 · 设计与答辩资料", "ZIP", RELEASE + "RT08-project.zip"],
     ["完整离线展台", "ZIP", RELEASE + "01-mech-studio-offline.zip"],
     ["源代码与使用指南", "GitHub", "https://github.com/XiaoSiKe/01-mech-studio"],
@@ -56,7 +57,7 @@ def build(folder):
         if file.name != "assembly.webp":
             shutil.copyfile(file, media / file.name)
     with TemporaryDirectory(prefix="mech-exhibits-") as tmp:
-        for name in ["reducer", "tiller", "slide"]:
+        for name in ["reducer", "tiller", "slide", "coupling"]:
             args = ["demo"]
             if name != "reducer":
                 data = Path(tmp) / (name + ".json")

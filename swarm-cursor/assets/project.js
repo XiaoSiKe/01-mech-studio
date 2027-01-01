@@ -126,15 +126,17 @@ function projectState(t) {
   const { size, links, maxSpread } = imported;
   const panel = cad.map((v, i) => mix(v, full[i], wide));
   const linear = probe?.kind === 'linear',
-    radial = probe?.kind === 'radial';
+    radial = probe?.kind === 'radial',
+    flange = probe?.kind === 'flange',
+    sideView = radial || flange;
   const angle = track(t, [
     [3.04, 0.61, 0.41],
     [3.8, 0.39, 0.51],
     [5.59, -0.54, 0.28],
     [6.86, -0.705, 0.355],
     [9.74, -1.02, 0.254],
-    [11.819, radial ? -PI / 2 : -0.015, radial ? 0 : 0.31],
-    [16.61, radial ? -PI / 2 : -0.015, radial ? 0 : 0.31],
+    [11.819, sideView ? -PI / 2 : -0.015, sideView ? 0 : 0.31],
+    [16.61, sideView ? -PI / 2 : -0.015, sideView ? 0 : 0.31],
     [17.966, -0.779, 0.259],
     [20, -0.432, 0.366],
   ]);
@@ -146,12 +148,12 @@ function projectState(t) {
       size.y * cos(elev) + (size.x * abs(sin(yaw)) + size.z * abs(cos(yaw))) * sin(elev),
     );
   const regular = max(1.18, span) + pack * maxSpread * 1.07;
-  const analytic = radial
+  const analytic = sideView
     ? probe.radius * imported.scale * 2.95
     : linear
       ? max(size.y * 1.6, size.x * 0.964)
       : regular;
-  const aim = radial
+  const aim = sideView
     ? mm(probe.center).add(
         V(0, 0.073 * probe.radius * imported.scale, -0.484 * probe.radius * imported.scale),
       )
@@ -166,7 +168,7 @@ function projectState(t) {
     elev,
     mix(regular, analytic, inspect),
     ...target.toArray(),
-    mix(24, radial ? 99 : 36, inspect),
+    mix(24, sideView ? 99 : 36, inspect),
   );
   const tr = ramp(t, 6.48, 9.62) * max(0, links.length - 1);
   const active = links.length ? links[min(links.length - 1, Math.floor(tr + 0.25))] : null;
@@ -176,7 +178,7 @@ function projectState(t) {
     const m = D.drives[probe.drive],
       rate = (m.rpm || m.cpm || 0) / 60;
     if (rate !== 0) {
-      const peak = radial ? probe.phase / TAU : 0.5 - (m.phase || 0) / 360;
+      const peak = sideView ? probe.phase / TAU : 0.5 - (m.phase || 0) / 360;
       const turns = rate * imported.phaseRate * 6.07;
       const at = (peak + Math.round(turns - peak)) / rate;
       const frozen = at > 0 ? at : at + 1 / abs(rate);
@@ -209,6 +211,7 @@ function projectState(t) {
     active,
     linear,
     radial,
+    flange,
     driveSeconds,
   };
 }
@@ -251,6 +254,7 @@ function projectPose(s) {
       hot = false;
     if (flowSet.size && !flowSet.has(id)) ghost = s.flow;
     if (s.flow > 0.23 && id === s.active?.key) hot = true;
+    if (s.flange && p.row.id !== probe.fixedID) ghost = max(ghost, s.inspect);
     if (s.radial && s.inspect > 0) {
       const keep =
         p.row.id === probe.fixedID ||
@@ -490,7 +494,62 @@ function measurement(s) {
   }
   c.save();
   c.globalAlpha *= detail;
-  if (s.radial) {
+  if (s.flange) {
+    const [x, y, z] = probe.center,
+      mid = pt(x, y, z),
+      peak = pt(x, y, z + probe.radius);
+    const r = mid[1] - peak[1],
+      factor = r / probe.radius;
+    const turn = (s.driveSeconds * D.drives[probe.drive].rpm * TAU) / 60;
+    c.save();
+    c.setLineDash([12, 9]);
+    circle(...mid, probe.pitch * factor, null, '#87e3e2', 2.1);
+    line(
+      [
+        [mid[0] - r - 26, mid[1]],
+        [mid[0] + r + 26, mid[1]],
+      ],
+      '#c1ebfa99',
+      1.5,
+    );
+    line(
+      [
+        [mid[0], mid[1] - r - 26],
+        [mid[0], mid[1] + r + 26],
+      ],
+      '#c1ebfa99',
+      1.5,
+    );
+    c.restore();
+    beacon(mid, aqua, 4);
+    for (const [i, u, v, h] of probe.holes) {
+      const p = pt(x, y + u * cos(turn) - v * sin(turn), z + u * sin(turn) + v * cos(turn));
+      circle(...p, h * factor, null, probe.focus === i ? amber : aqua, 3);
+      if (probe.focus !== i) continue;
+      const unit = (p[0] - mid[0]) / (probe.pitch * factor),
+        up = (p[1] - mid[1]) / (probe.pitch * factor);
+      const edge = add(mid, unit * r, up * r),
+        bore = add(p, h * unit * factor, h * up * factor);
+      glow([bore, edge], amber, 5);
+      beacon(bore, amber, 4);
+      beacon(edge, amber, 4);
+      const x0 = mid[0] + r * 0.75;
+      for (let P of [bore, edge]) line([P, [x0, P[1]]], amber, 1.8);
+      line(
+        [
+          [x0, bore[1]],
+          [x0, edge[1]],
+        ],
+        amber,
+        2.8,
+      );
+      label(value.toFixed(3) + ' mm', x0 + 16, (bore[1] + edge[1]) / 2, 29, amber, 'left', 620);
+    }
+    readout(103, 334, '法兰半径   R', probe.radius.toFixed(2) + ' mm', ice);
+    readout(103, 451, '分布圆半径   P', probe.pitch.toFixed(2) + ' mm', ice);
+    readout(103, 568, '孔半径   r', probe.holeRadius.toFixed(3) + ' mm', ice);
+    label('R − P − r', 103, 719, 27, '#a7c4d2');
+  } else if (s.radial) {
     const [x, y, z] = probe.center,
       R = probe.radius,
       H0 = probe.height;
@@ -632,7 +691,15 @@ function measurement(s) {
   label((value > 0 ? '+' : '') + value.toFixed(3), 96, 810, 97, color, 'left', 660);
   label('mm', 115 + c.measureText((value > 0 ? '+' : '') + value.toFixed(3)).width, 834, 32, color);
   label(
-    value < -0.00001 ? '轮廓相交' : value > 0.00001 ? (pass ? '存在间隙' : '未达到要求间隙') : '轮廓相切',
+    s.flange && value > 0
+      ? '孔壁至法兰外缘'
+      : value < -0.00001
+        ? '轮廓相交'
+        : value > 0.00001
+          ? pass
+            ? '存在间隙'
+            : '未达到要求间隙'
+          : '轮廓相切',
     103,
     906,
     34,

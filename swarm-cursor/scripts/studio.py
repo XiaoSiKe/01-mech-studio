@@ -412,12 +412,17 @@ def main():
     brand.add_argument("--no-brand", action="store_true")
     brand.add_argument("--brand-dir", type=Path)
     src = p.add_mutually_exclusive_group()
-    src.add_argument("--example", choices=["tiller", "slide"])
+    src.add_argument("--example", choices=["tiller", "slide", "coupling"])
     src.add_argument("--input", type=Path)
     p.add_argument("--stroke", type=float, help="滑台行程，mm")
     p.add_argument("--rate", type=float, help="滑台每分钟往复次数")
     p.add_argument("--stations", type=int, help="旋耕机刀组数量")
     p.add_argument("--rpm", type=float, help="旋耕机输入转速，r/min")
+    p.add_argument("--paint", help="联轴器法兰漆色，#RRGGBB")
+    p.add_argument("--diameter", type=float, help="联轴器法兰外径，mm")
+    p.add_argument("--bore", type=float, help="联轴器轴孔直径，mm")
+    p.add_argument("--pitch", type=float, help="联轴器螺栓分布圆直径，mm")
+    p.add_argument("--bolts", type=int, help="联轴器螺栓组数")
     p.add_argument("--cad", action="store_true")
     p.add_argument("--full", action="store_true", help="CAD、Blender、插图、汇报")
     p.add_argument("--cad-python")
@@ -439,11 +444,17 @@ def main():
     if not (1 <= a.fps <= 120 and 320 <= a.width <= 7680 and a.width % 2 == 0 and 1 < a.seconds <= 600):
         p.error("帧率、宽度或时长不合法")
     params = {
-        k: getattr(a, k) for k in ["stroke", "rate", "stations", "rpm"] if getattr(a, k) is not None
+        k: getattr(a, k)
+        for k in ["stroke", "rate", "stations", "rpm", "diameter", "pitch", "bore", "bolts", "paint"]
+        if getattr(a, k) is not None
     }
-    allowed = {"slide": {"stroke", "rate"}, "tiller": {"stations", "rpm"}}.get(a.example, set())
+    allowed = {
+        "slide": {"stroke", "rate"},
+        "tiller": {"stations", "rpm"},
+        "coupling": {"diameter", "pitch", "bore", "bolts", "rpm", "paint"},
+    }.get(a.example, set())
     if set(params) - allowed or (params and a.action != "build"):
-        p.error("滑台支持 --stroke 与 --rate，旋耕机支持 --stations 与 --rpm")
+        p.error("参数与样例不匹配，请查看 --help 中的滑台、旋耕机与联轴器选项")
     if a.action == "check":
         return audit(out)
     if a.video and a.video.exists():

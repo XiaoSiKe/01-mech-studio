@@ -111,7 +111,7 @@ function play() {
           [5.64, '合装'],
           [8.39, '传递'],
           [13.52, '复算'],
-          [15.63, G.analysis?.trial ? '对照' : '极限'],
+          [15.63, G.analysis?.trial ? '对照' : G.analysis?.kind === 'flange' ? '孔距' : '极限'],
           [18.92, '整机'],
         ]
       : [

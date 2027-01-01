@@ -5,10 +5,15 @@ function turntable() {
     frame = canvas;
   const project = G.mode === 'project',
     reducer = G.mode === 'demo';
+  const flange = project && G.analysis?.kind === 'flange';
   const linear = project && G.analysis?.kind === 'linear';
   const initial = reducer ? 0.636 : linear ? -0.72 : -0.6;
   const degrees = reducer ? 0.316 : linear ? 0.382 : 0.344;
-  const labels = reducer ? ['整机', '开盖', '轴系'] : project ? ['整机', '分解', '传动'] : ['整机', '分解'];
+  const labels = reducer
+    ? ['整机', '开盖', '轴系']
+    : project
+      ? ['整机', '分解', flange ? '法兰盘' : '传动']
+      : ['整机', '分解'];
   let mode = 0,
     yaw = initial,
     tilt = degrees,
@@ -36,7 +41,7 @@ function turntable() {
     } else {
       const { size, items } = imported;
       if (project) {
-        const s = projectState([18.94, 3.787, 8.64][mode]);
+        const s = projectState([18.94, 3.787, flange ? 13.52 : 8.64][mode]);
         s.active = null;
         projectPose(s);
       } else {

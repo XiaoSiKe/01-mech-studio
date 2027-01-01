@@ -179,6 +179,7 @@ def run():
                 args.blender,
                 "--background",
                 "--factory-startup",
+                "--disable-autoexec",
                 "--python-exit-code",
                 "1",
                 "--python",
@@ -194,6 +195,8 @@ def run():
                 [
                     args.blender,
                     "--background",
+                    "--factory-startup",
+                    "--disable-autoexec",
                     blend,
                     "--python-exit-code",
                     "1",
